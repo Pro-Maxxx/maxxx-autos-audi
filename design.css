@@ -1,0 +1,58 @@
+/* Blanc, noir et rouge Audi. Les alertes restent distinctes des actions. */
+:root{--accent:#bb0a30;--ink:#101114;--grey:#62646b;--stroke:#dedfe3;--paper:#f3f4f6;--pad:clamp(12px,4vw,24px)}
+body{background:var(--paper);color:var(--ink);padding-inline:var(--pad);font-family:"Segoe UI",Roboto,Arial,sans-serif}
+header,main>nav{margin-inline:calc(-1 * var(--pad));border-radius:0;color:white;background:var(--ink);padding-inline:var(--pad)}
+header{height:74px;margin-bottom:18px}header b{font-style:normal;font-size:21px;letter-spacing:-.7px;font-weight:650}header i{color:#d5d7dc;font-size:14px;font-style:normal;font-weight:400;margin-left:3px}header img{border-radius:9px}
+header #backup{border-radius:9px;border:1px solid #474950;background:#212226}
+main>nav{margin-top:-18px;padding-block:0;gap:6px;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}
+main>nav button{background:transparent!important;color:#c6c7cc;position:relative;font-size:14px;font-weight:500;line-height:1.15;letter-spacing:-.15px;padding:8px 0 14px;min-height:54px;border-radius:0;white-space:normal;box-shadow:none!important;text-wrap:balance}
+main>nav [aria-pressed=true]{color:white;font-weight:700}
+main>nav [aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#ed1746}
+button,.pick,input,select,textarea,.search,.secondary,.options span,#visual,#scanPlate,#findScan{border-radius:9px}
+input:focus,textarea:focus,select:focus,.search:focus-within,.pick:focus-within,.options input:focus-visible+span{outline-color:var(--accent)}
+.showcase{border-radius:13px 13px 0 0}.slides figcaption{position:absolute;inset:auto 0 0;color:#fff;padding:42px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.92));font-weight:550;font-size:18px}.slides small{color:#eee;font-size:12px;letter-spacing:1px;text-transform:uppercase}.dots{bottom:13px}.dots button[aria-pressed=true]:after{background:white}.dots button:after{background:#ffffff80}
+.hero{background:var(--accent);padding:11px 16px}.hero strong{font-weight:600;letter-spacing:-.1px}.plus{color:white;background:#ffffff20;border-radius:50%;width:36px;height:36px}.plus svg{width:24px}
+.strip{border-radius:0 0 13px 13px;padding:8px 5px 7px}.strip img{height:clamp(32px,10vw,50px)}
+h1{font-weight:600;letter-spacing:-1px;font-size:28px}h2{font-weight:650;letter-spacing:-.4px;font-size:19px}
+.card,.item,.parkCar,.logBody{border-radius:13px;border:1px solid #e1e3e7;box-shadow:0 2px 6px #10111405}
+.primary,#newUsed{color:white;background:var(--accent);font-weight:650}.dock{background:linear-gradient(transparent,var(--paper) 22%);z-index:3}
+#scanPlate,#findScan{background:#15161a}#scanPlate svg,#findScan svg,.options input:checked+span:before{color:#fff}
+#brands input:checked+span,#gallery button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:white}
+#brands input:checked+span:before{background:var(--accent);color:white}
+.secondary,.pick,.options span,#scanType,#visual,.placeholder,#gallery button,.counter,.vehicleDetail summary{background:#edeef1}
+.check input,#magnify{accent-color:var(--accent)}#known{color:#414348}
+#aim{outline-color:white}.check{padding:13px 0}.check:last-child{border:0}.check input{flex-shrink:0;border-radius:4px}
+.empty svg{color:#73777e}.local{color:#5d6066}.empty{padding:29px 0 12px}.empty .hint{display:block;max-width:330px;margin:6px auto}
+#manage{border:1px solid #dadce0;background:transparent}
+.parkHead{display:flex;align-items:center;justify-content:space-between;margin:21px 0 16px;gap:6px}
+.parkHead small,.odometer span{font-size:11px;letter-spacing:1.7px;font-weight:650}.parkHead small{color:var(--accent)}
+#newUsed{padding:10px 15px;font-size:15px}
+:is(#parkFilters,.faultFilters),.switcher,.lights{display:flex;gap:6px;margin-bottom:13px}
+:is(#parkFilters,.faultFilters) button{background:white;font-size:clamp(11px,3.3vw,14px);padding:9px 5px;flex:auto;min-height:40px;border:1px solid var(--stroke);gap:5px}
+:is(#parkFilters,.faultFilters) button[aria-pressed=true],.switcher button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:is(#parkFilters,.faultFilters) b{font-variant-numeric:tabular-nums;font-weight:600;opacity:.8}
+:is(#parkFilters,.faultFilters) i,.lamp i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--signal,#9499a2)}
+.level0{--signal:#19805e;--tint:#e4f5ee;--label:#126045}.level1{--signal:#f28907;--tint:#fff0d6;--label:#884300}.level2{--signal:#df122d;--tint:#ffe4e8;--label:#ad001d}
+.lamp{display:inline-flex;align-items:center;gap:5px;color:var(--label,#535760);font-weight:600;font-size:13px;padding:6px 9px;border-radius:7px;background:var(--tint,#eff0f2)}
+.lamp svg{color:var(--signal);stroke-width:2.5;width:18px;height:18px}
+.parkCar{background:white;width:100%;margin-top:13px;padding:16px;display:block;text-align:left}
+.parkCar b{font-size:19px;overflow-wrap:anywhere;letter-spacing:.25px}.parkCar small{display:block;color:#575c63;font-size:14px}
+.parkPic{width:25%;max-width:112px;aspect-ratio:1.38;background:#f1f2f4;border-radius:7px;display:grid;place-items:center;overflow:hidden}.parkPic img{width:100%;height:100%;object-fit:cover}
+.carState{justify-content:space-between;flex-wrap:wrap;margin:15px 0 8px;font-variant-numeric:tabular-nums}.parkCar small.row{display:flex;gap:9px;align-items:center;margin-top:8px;font-size:13px}.parkCar small svg{width:16px;height:16px}
+.miniGauges{flex-wrap:wrap;padding:6px 0 10px;border-bottom:1px solid #e4e6ea}.miniGauges:empty{display:none}.miniGauges span{display:flex;flex:1;align-items:center;gap:6px;font-size:13px;white-space:nowrap}.miniGauges meter{width:50px;flex:1;max-width:120px}.miniGauges meter::-webkit-meter-optimum-value{background:#34373d}.miniGauges svg{width:17px}
+.voTitle{padding:4px 0 12px;overflow-wrap:anywhere}.voTitle p{color:#62646b}.vehicleDetail summary{cursor:pointer;padding:12px;font-weight:600;font-size:14px;border:1px solid var(--stroke);border-radius:8px}
+.switcher{background:#fff;border-radius:11px;border:1px solid var(--stroke);padding:4px;margin-top:16px}.switcher button{flex:1;font-size:15px;gap:6px}.switcher svg{width:18px}
+#readings,#washes{scroll-margin:8px}.logBar{margin:13px 0 9px}.logBar h2{font-size:17px}.logBar button{font-size:14px;padding:9px 12px;gap:5px}.logBar svg{width:17px}
+.logBody{padding:16px;background:white}.logBody h2{margin:22px 0 7px;font-size:17px}.logBody .field:first-child{margin-top:0}.logBody .field input,.logBody textarea,.logBody select{font-size:16px;font-weight:450;margin-top:6px;width:100%;max-width:100%;display:block}
+.instruments{background:radial-gradient(ellipse at 50% 0%,#353940,#111216 75%);color:white;border-radius:12px;padding:16px 8px;margin:16px 0;overflow:hidden}
+.odometer{text-align:center}.odometer span{color:#c6c9d1}.odometer strong{display:block;font-variant-numeric:tabular-nums;font-size:34px;line-height:1.25;font-weight:500;letter-spacing:1px}.instruments em{font-style:normal;color:#bcc0c7;font-weight:400;font-size:14px;letter-spacing:0}
+.dials{display:flex;justify-content:space-evenly;gap:10px;margin-top:8px}.dial{flex:1;max-width:198px;min-width:0;text-align:center}.arc{position:relative}.arc>svg{width:100%;height:auto;display:block;overflow:visible}.arc>svg path.track,.arc>svg path.fill{stroke:#42464d;stroke-width:6;fill:none}.arc>svg path.fill{stroke:#f0234d;transition:stroke-dasharray .15s}.dial:nth-child(2) .arc>svg path.fill{stroke:#e6ecf8}
+.arc>div{position:absolute;inset:30% 0 auto;display:grid;place-items:center}.arc strong{font-size:clamp(21px,6.6vw,32px);font-weight:500;font-variant-numeric:tabular-nums}.arc div svg{width:19px;height:19px;color:#c8cbd0}
+.dial label{font-size:14px;display:block}.dial input[type=range]{appearance:none;display:block;cursor:pointer;background:linear-gradient(#91959d,#91959d) center/100% 2px no-repeat;border:0;height:33px;padding:0;width:90%;margin:auto}.dial input::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0007}.dialValue{font-size:14px;color:#c6c8cf}.dialValue input{border-radius:5px;background:#262a31;border-color:#444953;color:white;width:63px;text-align:center;padding:5px;font-size:16px;appearance:textfield}.dialValue input::-webkit-inner-spin-button{appearance:none}
+.lights button{flex:1;padding:2px;border:2px solid transparent;min-width:0}.lights button[aria-pressed=true]{border-color:#15171a}.lights .lamp{display:flex;flex-direction:column;justify-content:center;line-height:1.23;min-height:75px;width:100%;font-size:13px;padding:6px 3px;text-wrap:balance}.lights .lamp i{margin:4px 0 5px}.logBody .danger{font-size:14px;margin:0}
+.timeline{margin-top:20px}.timeline button{width:100%;text-align:left;background:white;justify-content:space-between;padding:12px;border:1px solid var(--stroke);margin-top:7px;font-size:15px}.timeline button[aria-pressed=true]{border-left:4px solid var(--accent)}.timeline small{display:block;font-size:13px;margin-top:3px}.timeline h2 small{display:inline}
+@media(max-width:365px){main>nav button{font-size:12px}.logBody{padding:11px}.switcher button,.logBar button{font-size:13px}.logBar h2{font-size:15px}.lights .lamp{font-size:12px}.carState strong{font-size:14px}.lamp{font-size:12px}.parkCar{padding:11px}.parkHead h1{font-size:24px}.dial label{font-size:13px}}
+
+.odometer{display:block;cursor:text}.odometer strong{display:flex;align-items:baseline;justify-content:center;gap:7px}.odometer #km{border:0;border-bottom:1px solid #83868b;border-radius:0;text-align:center;padding:0 0 2px;width:6em;font-size:clamp(25px,8vw,33px);font-weight:550;letter-spacing:1px;background:none;color:white;font-variant-numeric:tabular-nums}.odometer #km::placeholder{font-size:21px;color:#ccc}.odometer #km:focus{outline:none;border-color:#ef3157}
+.logBody h2{margin-top:16px}.dials{margin-top:4px}.instruments{margin:12px 0;padding:12px 8px}.logBody .field{margin-top:9px}
+.odometer strong{position:relative;display:block}.odometer em{position:absolute;left:calc(50% + 86px);bottom:6px}.dials{margin-top:11px}@media(max-width:365px){.odometer em{left:calc(50% + 72px)}}
