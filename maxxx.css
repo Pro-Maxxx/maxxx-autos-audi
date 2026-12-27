@@ -160,3 +160,10 @@ main>nav.fleetNav button{grid-column:span 2}
 #bin{margin:18px auto 0}
 [hidden]{display:none!important}
 .generation img{object-fit:cover}.variants button.generation{font-size:16px;border-bottom:3px solid #e20032}
+.orBlock{margin:18px 0;border-top:1px solid #878a9355;padding-top:14px}
+.orBlock summary{font-weight:700;cursor:pointer;font-size:16px}
+.orGrid input{min-width:0;width:100%}
+.orCheck{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.orCheck select{width:50%}
+#suggestions pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#orderReview .orderZoom img{max-width:none;width:max(100%,760px)}

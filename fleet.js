@@ -84,7 +84,7 @@ function home(){
  reset();draft=null;dirty=false;group='';
  app.innerHTML=`<nav class="fleetNav" aria-label="Rubriques">${tabs.map(([id,a,b,label])=>`<button data-view="${id}" aria-label="${label}" aria-pressed="${view===id}"><span>${a}</span><b>${b}</b></button>`).join('')}</nav>
  ${resumeBanner()}
- ${used?fleetHead():showcase()+'<h1 class="startTitle">Nouveau dossier Prépa</h1><button id="fromStock" class="hero"><strong>Choisir dans le stock</strong><small>Neuf ou occasion</small>'+icon('next')+'</button><button class="secondary" id="manual">'+icon('plus')+' Choisir un modèle Audi</button><details class="prepList" open><summary>Mes dossiers ('+records.filter(r=>!r.used).length+')</summary>'}
+ ${used?fleetHead():showcase()+'<h1 class="startTitle">Nouveau dossier Prépa</h1><button id="fromStock" class="hero"><strong>Choisir dans le stock</strong><small>Neuf ou occasion</small>'+icon('next')+'</button><button class="secondary" id="manual">'+icon('plus')+' Choisir un modèle Audi</button><div class="row"><label class="pick">'+icon('scan')+' Scanner un OR<input id="quickOR" type="file" accept="image/*" capture="environment"></label><label class="pick">Galerie OR<input id="uploadOR" type="file" accept="image/*"></label></div><details class="prepList" open><summary>Mes dossiers ('+records.filter(r=>!r.used).length+')</summary>'}
   ${road?'':`<div class="row findCar"><label class="search">${icon('search')}<input type="search" placeholder="${dossier?'Client, n° OR, plaque ou VIN…':'Plaque, VIN, modèle ou place…'}" value="${esc(query)}" aria-label="Rechercher"></label><button id="findScan" aria-label="Scanner une plaque ou un VIN">${icon("scan")}</button></div><div id="list"></div>`}
  ${dossier?'</details>':''}
  <button id="bin" class="secondary">${icon("trash")} Corbeille · 15 jours</button><div class="local">${icon('lock')} Données sur cet appareil uniquement</div><button id="manage" class="secondary">Dossier photos et sauvegarde</button><button id="credits">Crédits photos</button>`;
@@ -94,6 +94,10 @@ function home(){
  if(!used)slides();else bindStock();
  $('#bin').onclick=openBin;
  if(!used){
+  for(const id of ['quickOR','uploadOR'])$('#'+id).onchange=e=>{
+   const files=e.target.files;if(!files.length)return;
+   edit();const input=$('#orderAlbum');input.files=files;input.dispatchEvent(new Event('change'))
+  };
   $('#manual').onclick=()=>{edit();$('#visual').click()};
   $('#fromStock').onclick=()=>pickInventory(r=>{edit(null,r);scheduleDraft()})
  }
