@@ -76,7 +76,21 @@ async function planExpiry(){
  },'trash');
  if(isFinite(next))expiryTimer=setTimeout(()=>$('#trashRows')&&modal.open?openBin():planExpiry(),Math.max(1,next-Date.now()+1))
 }
+function updateGauges(){
+ const now=Date.now();
+ for(const el of document.querySelectorAll('#trashRows .remaining')){
+  const ms=Math.max(0,+el.dataset.until-now);
+  const fraction=Math.min(1,ms/retention);
+  const mins=Math.ceil(ms/60000),days=Math.floor(mins/1440),hours=Math.floor(mins/60)%24;
+  const label=days?days+' j '+hours+' h':hours?hours+' h '+mins%60+' min':mins+' min';
+  el.querySelector('b').textContent=ms?'Encore '+label:'Expiré';
+  const bar=el.querySelector('progress');bar.value=fraction;
+  bar.setAttribute('aria-valuetext',label);
+  bar.style.setProperty('--tone',fraction<=.2?'#f33152':fraction<=.5?'#ed9a16':'#19af89')
+ }
+}
 function startExpiry(){
+ setInterval(()=>{if(modal.open)updateGauges()},30000);
  planExpiry();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)modal.open&&$('#trashRows')?openBin():planExpiry()})
 }
@@ -88,7 +102,7 @@ async function openBin(){
  if(!rows.length)box.textContent='La corbeille est vide.';
  for(const entry of rows){
   const card=document.createElement('section');card.className='card';
-  card.innerHTML='<b>'+esc(summary(entry.visits[0]||entry.drafts[0].data))+'</b><p>'+entry.visits.length+' fiche(s) · '+entry.drafts.length+' brouillon(s)</p><small>Suppression définitive le '+date(entry.expires)+'</small><button class="secondary">Restaurer</button>';
+  card.innerHTML='<b>'+esc(summary(entry.visits[0]||entry.drafts[0].data))+'</b><p>'+entry.visits.length+' fiche(s) · '+entry.drafts.length+' brouillon(s)</p><div class="remaining" data-until="'+entry.expires+'"><b></b><span>15 jours</span><progress max="1" aria-label="Temps restant"></progress></div><small>Suppression définitive le '+date(entry.expires)+'</small><button class="secondary">Restaurer</button>';
   card.querySelector('button').onclick=async()=>{
    let restored=false;
    try{
@@ -106,4 +120,5 @@ async function openBin(){
   };
   box.append(card)
  }
+ updateGauges()
 }

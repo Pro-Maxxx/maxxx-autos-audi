@@ -2,8 +2,8 @@
 // "used" is the original storage flag for records containing readings and washes.
 // Existing records without a fleet field belong to the used inventory.
 const tabs=[
- ['used','Stock','Occasion','Stock véhicules d’occasion'],
  ['new','Stock','Neuf','Stock véhicules neufs'],
+ ['used','Stock','Occasion','Stock véhicules d’occasion'],
  ['prep','Dossier','Prépa','Dossier Prépa'],
  ['careNew','Entretien parc','Neuf','Entretien parc véhicules neufs'],
  ['careUsed','Entretien parc','Occasion','Entretien parc véhicules d’occasion']
